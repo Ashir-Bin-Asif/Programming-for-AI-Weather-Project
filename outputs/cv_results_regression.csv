@@ -1,0 +1,4 @@
+Model,CV MAE,CV MSE,CV R2
+LinearRegression,2.128 ± 0.032,9.170 ± 0.371,0.945 ± 0.002
+RandomForestRegressor (Tuned),1.850 ± 0.049,6.623 ± 0.386,0.960 ± 0.003
+HistGradientBoostingRegressor,1.846 ± 0.048,6.633 ± 0.384,0.960 ± 0.003

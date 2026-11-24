@@ -1,0 +1,4 @@
+Model,CV Accuracy,CV F1,CV AUC
+Logistic Regression,0.675 ± 0.010,0.760 ± 0.009,0.675 ± 0.015
+Random Forest (Tuned),0.682 ± 0.010,0.763 ± 0.009,0.712 ± 0.012
+HistGradientBoosting,0.682 ± 0.011,0.759 ± 0.012,0.715 ± 0.012

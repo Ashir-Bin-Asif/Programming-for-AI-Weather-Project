@@ -1,0 +1,9 @@
+Column,Skewness,Skew Treatment,Outlier Method,Outlier Treatment,Domain Justification
+temperature_2m_max,Symmetric (-0.37),None (Retain raw scale),IQR & Z-score,Retain (Do not delete),Represents real heatwaves in Cairo/Lahore; essential for regression target.
+temperature_2m_min,Symmetric (-0.29),None (Retain raw scale),IQR & Z-score,Retain (Do not delete),Cold extremes in Yakutsk (-45°C) are real Siberian winter conditions.
+temperature_2m_mean,Symmetric (-0.33),None (Retain raw scale),IQR & Z-score,Retain (Do not delete),Bounded physically between min and max temperature.
+precipitation_sum,High Positive (+4.81),log1p transform,IQR & Z-score,Log-transform / 99.5% Cap,Massive right skew from tropical monsoons; log1p stabilizes variance.
+rain_sum,High Positive (+4.92),log1p transform,IQR & Z-score,Log-transform / 99.5% Cap,Near identical to precipitation sum; compressed with log1p.
+precipitation_hours,Moderate Positive (+1.95),log1p transform,IQR & Z-score,Log-transform / Retain,Bounded naturally at 24 hours/day; log1p reduces zero-inflation impact.
+wind_speed_10m_max,Moderate Positive (+1.08),None / Robust Scaling,Z-score (> 3.0),Retain (Do not delete),High winds represent genuine coastal gales and storm fronts.
+wind_direction_10m_dominant,Multimodal (-0.15),None (Use Cyclical sin/cos),None (Angles 0-360),Retain full range,Compass degree angles wrap around (360° is adjacent to 0°).

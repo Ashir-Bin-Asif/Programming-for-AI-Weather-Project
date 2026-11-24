@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0e9c83253fb18466cc452d98a9b641c3 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_0e9c83253fb18466cc452d98a9b641c3" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0e9c83253fb18466cc452d98a9b641c3 = L.map(
+                "map_0e9c83253fb18466cc452d98a9b641c3",
+                {
+                    center: [20.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_849804df8a78db7a1fa3601c9ef7f001 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Esri, DeLorme, NAVTEQ",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_849804df8a78db7a1fa3601c9ef7f001.addTo(map_0e9c83253fb18466cc452d98a9b641c3);
+        
+    
+            var feature_group_82f1803f3d5291e3d359e3ece11b8053 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_8f45fc98ba3e149cc146b0439d66088b = L.circleMarker(
+                [30.0444, 31.2357],
+                {"bubblingMouseEvents": true, "color": "#4575b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4575b4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_f2f0e33c960434e450ecb7890bd85e5b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7210041087e421b330f611a1f33116aa = $(`<div id="html_7210041087e421b330f611a1f33116aa" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Cairo, Egypt</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 22.9 °C<br>         <b>10-Yr Baseline:</b> 22.9 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.04 °C</span><br>         <b>Annual Rain:</b> 7.2 mm<br>         <b>Rainy Days:</b> 6.3% (23/365)     </div>     </div>`)[0];
+                popup_f2f0e33c960434e450ecb7890bd85e5b.setContent(html_7210041087e421b330f611a1f33116aa);
+            
+        
+
+        circle_marker_8f45fc98ba3e149cc146b0439d66088b.bindPopup(popup_f2f0e33c960434e450ecb7890bd85e5b)
+        ;
+
+        
+    
+    
+            circle_marker_8f45fc98ba3e149cc146b0439d66088b.bindTooltip(
+                `<div>
+                     Cairo: -0.04 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2329f4227f78ea316d0250c15904f77e = L.circleMarker(
+                [33.5731, -7.5898],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_f821519489cd5f77692377e23f1cdda3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_890ce347192acdd3cf5c6ea9daf30899 = $(`<div id="html_890ce347192acdd3cf5c6ea9daf30899" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Casablanca, Morocco</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 19.5 °C<br>         <b>10-Yr Baseline:</b> 19.2 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.33 °C</span><br>         <b>Annual Rain:</b> 385.7 mm<br>         <b>Rainy Days:</b> 34.0% (124/365)     </div>     </div>`)[0];
+                popup_f821519489cd5f77692377e23f1cdda3.setContent(html_890ce347192acdd3cf5c6ea9daf30899);
+            
+        
+
+        circle_marker_2329f4227f78ea316d0250c15904f77e.bindPopup(popup_f821519489cd5f77692377e23f1cdda3)
+        ;
+
+        
+    
+    
+            circle_marker_2329f4227f78ea316d0250c15904f77e.bindTooltip(
+                `<div>
+                     Casablanca: +0.33 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_597ac02aee938abd2886f8befa355c76 = L.circleMarker(
+                [21.3069, -157.8583],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_ca1350c7385442ccdc026a6ef714af50 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_52ad1d5d3e9c736cfe04532e7a01c14a = $(`<div id="html_52ad1d5d3e9c736cfe04532e7a01c14a" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Honolulu, United States</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 25.1 °C<br>         <b>10-Yr Baseline:</b> 24.7 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.33 °C</span><br>         <b>Annual Rain:</b> 381.3 mm<br>         <b>Rainy Days:</b> 79.7% (291/365)     </div>     </div>`)[0];
+                popup_ca1350c7385442ccdc026a6ef714af50.setContent(html_52ad1d5d3e9c736cfe04532e7a01c14a);
+            
+        
+
+        circle_marker_597ac02aee938abd2886f8befa355c76.bindPopup(popup_ca1350c7385442ccdc026a6ef714af50)
+        ;
+
+        
+    
+    
+            circle_marker_597ac02aee938abd2886f8befa355c76.bindTooltip(
+                `<div>
+                     Honolulu: +0.33 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_92917a5584a79eabc91dff24c7ef6f55 = L.circleMarker(
+                [-16.4897, -68.1193],
+                {"bubblingMouseEvents": true, "color": "#4575b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4575b4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_5122e8c4008452fa6cdfd313fc83bfcd = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_788b550dddd76a49e5fcf08c2a59328f = $(`<div id="html_788b550dddd76a49e5fcf08c2a59328f" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>La Paz, Bolivia</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 9.1 °C<br>         <b>10-Yr Baseline:</b> 9.9 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.76 °C</span><br>         <b>Annual Rain:</b> 1095.2 mm<br>         <b>Rainy Days:</b> 62.5% (228/365)     </div>     </div>`)[0];
+                popup_5122e8c4008452fa6cdfd313fc83bfcd.setContent(html_788b550dddd76a49e5fcf08c2a59328f);
+            
+        
+
+        circle_marker_92917a5584a79eabc91dff24c7ef6f55.bindPopup(popup_5122e8c4008452fa6cdfd313fc83bfcd)
+        ;
+
+        
+    
+    
+            circle_marker_92917a5584a79eabc91dff24c7ef6f55.bindTooltip(
+                `<div>
+                     La Paz: -0.76 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_818765af20f53ac1c9aa34973f3e4013 = L.circleMarker(
+                [31.5204, 74.3587],
+                {"bubblingMouseEvents": true, "color": "#4575b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4575b4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_489f7b980f90366f63f539afe8ea25b2 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ca2e760fa34308b2168cc9d2a79809a6 = $(`<div id="html_ca2e760fa34308b2168cc9d2a79809a6" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Lahore, Pakistan</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 23.8 °C<br>         <b>10-Yr Baseline:</b> 23.9 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.12 °C</span><br>         <b>Annual Rain:</b> 822.7 mm<br>         <b>Rainy Days:</b> 36.7% (134/365)     </div>     </div>`)[0];
+                popup_489f7b980f90366f63f539afe8ea25b2.setContent(html_ca2e760fa34308b2168cc9d2a79809a6);
+            
+        
+
+        circle_marker_818765af20f53ac1c9aa34973f3e4013.bindPopup(popup_489f7b980f90366f63f539afe8ea25b2)
+        ;
+
+        
+    
+    
+            circle_marker_818765af20f53ac1c9aa34973f3e4013.bindTooltip(
+                `<div>
+                     Lahore: -0.12 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_76df27288deda2633d897f90a0f04815 = L.circleMarker(
+                [51.5074, -0.1278],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_ca4f412c69447a7fe29188492d66191c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9e39fc9afc559fc45cb41472693154ad = $(`<div id="html_9e39fc9afc559fc45cb41472693154ad" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>London, United Kingdom</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 11.8 °C<br>         <b>10-Yr Baseline:</b> 11.4 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.37 °C</span><br>         <b>Annual Rain:</b> 573.7 mm<br>         <b>Rainy Days:</b> 52.1% (190/365)     </div>     </div>`)[0];
+                popup_ca4f412c69447a7fe29188492d66191c.setContent(html_9e39fc9afc559fc45cb41472693154ad);
+            
+        
+
+        circle_marker_76df27288deda2633d897f90a0f04815.bindPopup(popup_ca4f412c69447a7fe29188492d66191c)
+        ;
+
+        
+    
+    
+            circle_marker_76df27288deda2633d897f90a0f04815.bindTooltip(
+                `<div>
+                     London: +0.37 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3c7bc1c88805632c404d52305256708 = L.circleMarker(
+                [-3.119, -60.0217],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_ffd3ab97b8e529064acdb2577b3cfe4d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_bdeb0053474d5beaa63b253a93c88f2e = $(`<div id="html_bdeb0053474d5beaa63b253a93c88f2e" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Manaus, Brazil</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 27.4 °C<br>         <b>10-Yr Baseline:</b> 27.3 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.05 °C</span><br>         <b>Annual Rain:</b> 2317.9 mm<br>         <b>Rainy Days:</b> 91.8% (335/365)     </div>     </div>`)[0];
+                popup_ffd3ab97b8e529064acdb2577b3cfe4d.setContent(html_bdeb0053474d5beaa63b253a93c88f2e);
+            
+        
+
+        circle_marker_a3c7bc1c88805632c404d52305256708.bindPopup(popup_ffd3ab97b8e529064acdb2577b3cfe4d)
+        ;
+
+        
+    
+    
+            circle_marker_a3c7bc1c88805632c404d52305256708.bindTooltip(
+                `<div>
+                     Manaus: +0.05 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a3ad5bc87f257a12bd654eb95e09401b = L.circleMarker(
+                [-1.2921, 36.8219],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_d50e3214977ab301e0232c17c20f6000 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4f240f99f4258161d8026ff6117c2c98 = $(`<div id="html_4f240f99f4258161d8026ff6117c2c98" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Nairobi, Kenya</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 19.7 °C<br>         <b>10-Yr Baseline:</b> 19.4 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.33 °C</span><br>         <b>Annual Rain:</b> 634.8 mm<br>         <b>Rainy Days:</b> 74.2% (271/365)     </div>     </div>`)[0];
+                popup_d50e3214977ab301e0232c17c20f6000.setContent(html_4f240f99f4258161d8026ff6117c2c98);
+            
+        
+
+        circle_marker_a3ad5bc87f257a12bd654eb95e09401b.bindPopup(popup_d50e3214977ab301e0232c17c20f6000)
+        ;
+
+        
+    
+    
+            circle_marker_a3ad5bc87f257a12bd654eb95e09401b.bindTooltip(
+                `<div>
+                     Nairobi: +0.33 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_12332240d01113ccecffa6e923f720ec = L.circleMarker(
+                [40.7128, -74.006],
+                {"bubblingMouseEvents": true, "color": "#4575b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4575b4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_bf590c7c3afbc982cf72730ada6eed66 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_968fc5bcf7dcd6010f3a9b35ce1fe7d8 = $(`<div id="html_968fc5bcf7dcd6010f3a9b35ce1fe7d8" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>New York, United States</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 12.1 °C<br>         <b>10-Yr Baseline:</b> 12.5 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.39 °C</span><br>         <b>Annual Rain:</b> 990.0 mm<br>         <b>Rainy Days:</b> 46.8% (171/365)     </div>     </div>`)[0];
+                popup_bf590c7c3afbc982cf72730ada6eed66.setContent(html_968fc5bcf7dcd6010f3a9b35ce1fe7d8);
+            
+        
+
+        circle_marker_12332240d01113ccecffa6e923f720ec.bindPopup(popup_bf590c7c3afbc982cf72730ada6eed66)
+        ;
+
+        
+    
+    
+            circle_marker_12332240d01113ccecffa6e923f720ec.bindTooltip(
+                `<div>
+                     New York: -0.39 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b3cbd5c7031cd9c102f02be5c6db175 = L.circleMarker(
+                [64.1814, -51.6941],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_38d27b2ab255c14820fc953d96e00cb3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_827a3beabb87f7410a8736e3faec8457 = $(`<div id="html_827a3beabb87f7410a8736e3faec8457" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Nuuk, Greenland</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> -1.6 °C<br>         <b>10-Yr Baseline:</b> -2.7 °C<br>         <b>Anomaly:</b> <span style='color: red'>+1.16 °C</span><br>         <b>Annual Rain:</b> 845.4 mm<br>         <b>Rainy Days:</b> 51.8% (189/365)     </div>     </div>`)[0];
+                popup_38d27b2ab255c14820fc953d96e00cb3.setContent(html_827a3beabb87f7410a8736e3faec8457);
+            
+        
+
+        circle_marker_6b3cbd5c7031cd9c102f02be5c6db175.bindPopup(popup_38d27b2ab255c14820fc953d96e00cb3)
+        ;
+
+        
+    
+    
+            circle_marker_6b3cbd5c7031cd9c102f02be5c6db175.bindTooltip(
+                `<div>
+                     Nuuk: +1.16 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8de80ee402f8142c2c1a37891458c500 = L.circleMarker(
+                [64.1466, -21.9426],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_e2ca7843849041a1f47bd7ff2c2aed48 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_329f9986bdc2fd007a7990a17b79a69d = $(`<div id="html_329f9986bdc2fd007a7990a17b79a69d" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Reykjavik, Iceland</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 5.7 °C<br>         <b>10-Yr Baseline:</b> 4.8 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.91 °C</span><br>         <b>Annual Rain:</b> 1584.9 mm<br>         <b>Rainy Days:</b> 78.4% (286/365)     </div>     </div>`)[0];
+                popup_e2ca7843849041a1f47bd7ff2c2aed48.setContent(html_329f9986bdc2fd007a7990a17b79a69d);
+            
+        
+
+        circle_marker_8de80ee402f8142c2c1a37891458c500.bindPopup(popup_e2ca7843849041a1f47bd7ff2c2aed48)
+        ;
+
+        
+    
+    
+            circle_marker_8de80ee402f8142c2c1a37891458c500.bindTooltip(
+                `<div>
+                     Reykjavik: +0.91 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8711cbb4510ff27476c1212f81d2ff87 = L.circleMarker(
+                [1.3521, 103.8198],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_7c74263baccf2fdb0dd3c628c9ffce1b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c1a7d33123642830c4249e6cad981a4c = $(`<div id="html_c1a7d33123642830c4249e6cad981a4c" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Singapore, Singapore</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 26.8 °C<br>         <b>10-Yr Baseline:</b> 26.7 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.06 °C</span><br>         <b>Annual Rain:</b> 2805.9 mm<br>         <b>Rainy Days:</b> 96.7% (353/365)     </div>     </div>`)[0];
+                popup_7c74263baccf2fdb0dd3c628c9ffce1b.setContent(html_c1a7d33123642830c4249e6cad981a4c);
+            
+        
+
+        circle_marker_8711cbb4510ff27476c1212f81d2ff87.bindPopup(popup_7c74263baccf2fdb0dd3c628c9ffce1b)
+        ;
+
+        
+    
+    
+            circle_marker_8711cbb4510ff27476c1212f81d2ff87.bindTooltip(
+                `<div>
+                     Singapore: +0.06 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_522bfdc933c0f81c18405fb00053568e = L.circleMarker(
+                [-18.1416, 178.4419],
+                {"bubblingMouseEvents": true, "color": "#4575b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4575b4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_90fe1e8275a2e77aef17d9e078096c29 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2e63585ab40f5813236f61433493e6b4 = $(`<div id="html_2e63585ab40f5813236f61433493e6b4" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Suva, Fiji</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 24.3 °C<br>         <b>10-Yr Baseline:</b> 24.5 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.20 °C</span><br>         <b>Annual Rain:</b> 2591.3 mm<br>         <b>Rainy Days:</b> 92.6% (338/365)     </div>     </div>`)[0];
+                popup_90fe1e8275a2e77aef17d9e078096c29.setContent(html_2e63585ab40f5813236f61433493e6b4);
+            
+        
+
+        circle_marker_522bfdc933c0f81c18405fb00053568e.bindPopup(popup_90fe1e8275a2e77aef17d9e078096c29)
+        ;
+
+        
+    
+    
+            circle_marker_522bfdc933c0f81c18405fb00053568e.bindTooltip(
+                `<div>
+                     Suva: -0.20 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae8eb8c568769d7221f1845703020afe = L.circleMarker(
+                [-33.8688, 151.2093],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_a63d8c5f35c30ed5c8b5451960a0d077 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eb0724694506494d8a8b2ed11002fcc5 = $(`<div id="html_eb0724694506494d8a8b2ed11002fcc5" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Sydney, Australia</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 18.1 °C<br>         <b>10-Yr Baseline:</b> 17.8 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.32 °C</span><br>         <b>Annual Rain:</b> 876.9 mm<br>         <b>Rainy Days:</b> 59.7% (218/365)     </div>     </div>`)[0];
+                popup_a63d8c5f35c30ed5c8b5451960a0d077.setContent(html_eb0724694506494d8a8b2ed11002fcc5);
+            
+        
+
+        circle_marker_ae8eb8c568769d7221f1845703020afe.bindPopup(popup_a63d8c5f35c30ed5c8b5451960a0d077)
+        ;
+
+        
+    
+    
+            circle_marker_ae8eb8c568769d7221f1845703020afe.bindTooltip(
+                `<div>
+                     Sydney: +0.32 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b55df9511c5f46e6ba67ac0502b1ce7 = L.circleMarker(
+                [35.6762, 139.6503],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_73ce298884388a250cbe455ef51c312d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9e1e0740b6a30cebc0747ea591b2eea6 = $(`<div id="html_9e1e0740b6a30cebc0747ea591b2eea6" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Tokyo, Japan</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 16.0 °C<br>         <b>10-Yr Baseline:</b> 15.6 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.49 °C</span><br>         <b>Annual Rain:</b> 1086.3 mm<br>         <b>Rainy Days:</b> 54.8% (200/365)     </div>     </div>`)[0];
+                popup_73ce298884388a250cbe455ef51c312d.setContent(html_9e1e0740b6a30cebc0747ea591b2eea6);
+            
+        
+
+        circle_marker_6b55df9511c5f46e6ba67ac0502b1ce7.bindPopup(popup_73ce298884388a250cbe455ef51c312d)
+        ;
+
+        
+    
+    
+            circle_marker_6b55df9511c5f46e6ba67ac0502b1ce7.bindTooltip(
+                `<div>
+                     Tokyo: +0.49 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f060c0f286610f68628f1813ab9e826b = L.circleMarker(
+                [69.6492, 18.9553],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_fd20993b8aa1f928967a693bb8cc600a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0f800e748ab66cdfe55ee73d8304a00b = $(`<div id="html_0f800e748ab66cdfe55ee73d8304a00b" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Tromsø, Norway</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 3.7 °C<br>         <b>10-Yr Baseline:</b> 3.0 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.72 °C</span><br>         <b>Annual Rain:</b> 1582.3 mm<br>         <b>Rainy Days:</b> 78.4% (286/365)     </div>     </div>`)[0];
+                popup_fd20993b8aa1f928967a693bb8cc600a.setContent(html_0f800e748ab66cdfe55ee73d8304a00b);
+            
+        
+
+        circle_marker_f060c0f286610f68628f1813ab9e826b.bindPopup(popup_fd20993b8aa1f928967a693bb8cc600a)
+        ;
+
+        
+    
+    
+            circle_marker_f060c0f286610f68628f1813ab9e826b.bindTooltip(
+                `<div>
+                     Tromsø: +0.72 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2c8fbe653f4f4a20e875402b7df3d4c = L.circleMarker(
+                [47.8864, 106.9057],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_7a72a9eeff74bfd01ccf3c3200e31f83 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f41dcae4dcdf12fac18c10b18c9a3922 = $(`<div id="html_f41dcae4dcdf12fac18c10b18c9a3922" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Ulaanbaatar, Mongolia</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 1.1 °C<br>         <b>10-Yr Baseline:</b> 0.9 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.22 °C</span><br>         <b>Annual Rain:</b> 249.0 mm<br>         <b>Rainy Days:</b> 38.1% (139/365)     </div>     </div>`)[0];
+                popup_7a72a9eeff74bfd01ccf3c3200e31f83.setContent(html_f41dcae4dcdf12fac18c10b18c9a3922);
+            
+        
+
+        circle_marker_b2c8fbe653f4f4a20e875402b7df3d4c.bindPopup(popup_7a72a9eeff74bfd01ccf3c3200e31f83)
+        ;
+
+        
+    
+    
+            circle_marker_b2c8fbe653f4f4a20e875402b7df3d4c.bindTooltip(
+                `<div>
+                     Ulaanbaatar: +0.22 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2173d4ce87f4389c9423d16a2c3a6c2e = L.circleMarker(
+                [-54.8019, -68.303],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_7b46691f7b53d2031846f0a5951608a7 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_59457f6ad041885b045f461e5220d962 = $(`<div id="html_59457f6ad041885b045f461e5220d962" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Ushuaia, Argentina</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 4.4 °C<br>         <b>10-Yr Baseline:</b> 4.2 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.27 °C</span><br>         <b>Annual Rain:</b> 941.2 mm<br>         <b>Rainy Days:</b> 83.8% (306/365)     </div>     </div>`)[0];
+                popup_7b46691f7b53d2031846f0a5951608a7.setContent(html_59457f6ad041885b045f461e5220d962);
+            
+        
+
+        circle_marker_2173d4ce87f4389c9423d16a2c3a6c2e.bindPopup(popup_7b46691f7b53d2031846f0a5951608a7)
+        ;
+
+        
+    
+    
+            circle_marker_2173d4ce87f4389c9423d16a2c3a6c2e.bindTooltip(
+                `<div>
+                     Ushuaia: +0.27 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_707033b973616c4840007c6b6fda2566 = L.circleMarker(
+                [49.2827, -123.1207],
+                {"bubblingMouseEvents": true, "color": "#d73027", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d73027", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_f5999c7bce686393bb2ee348aefbc4be = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_abc3ecc803d05fb7b8fa3e3ca1b297bb = $(`<div id="html_abc3ecc803d05fb7b8fa3e3ca1b297bb" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Vancouver, Canada</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 11.2 °C<br>         <b>10-Yr Baseline:</b> 10.8 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.37 °C</span><br>         <b>Annual Rain:</b> 2101.3 mm<br>         <b>Rainy Days:</b> 58.1% (212/365)     </div>     </div>`)[0];
+                popup_f5999c7bce686393bb2ee348aefbc4be.setContent(html_abc3ecc803d05fb7b8fa3e3ca1b297bb);
+            
+        
+
+        circle_marker_707033b973616c4840007c6b6fda2566.bindPopup(popup_f5999c7bce686393bb2ee348aefbc4be)
+        ;
+
+        
+    
+    
+            circle_marker_707033b973616c4840007c6b6fda2566.bindTooltip(
+                `<div>
+                     Vancouver: +0.37 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_54d02757f0b591771b82ea6f9d968d15 = L.circleMarker(
+                [62.0355, 129.6755],
+                {"bubblingMouseEvents": true, "color": "#4575b4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#4575b4", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_82f1803f3d5291e3d359e3ece11b8053);
+        
+    
+        var popup_5c16b4f59f7675dc952550f3e63e6f45 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_9dbdc1707d99689a208adebaf59de070 = $(`<div id="html_9dbdc1707d99689a208adebaf59de070" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Yakutsk, Russia</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> -6.8 °C<br>         <b>10-Yr Baseline:</b> -6.4 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.38 °C</span><br>         <b>Annual Rain:</b> 242.8 mm<br>         <b>Rainy Days:</b> 34.5% (126/365)     </div>     </div>`)[0];
+                popup_5c16b4f59f7675dc952550f3e63e6f45.setContent(html_9dbdc1707d99689a208adebaf59de070);
+            
+        
+
+        circle_marker_54d02757f0b591771b82ea6f9d968d15.bindPopup(popup_5c16b4f59f7675dc952550f3e63e6f45)
+        ;
+
+        
+    
+    
+            circle_marker_54d02757f0b591771b82ea6f9d968d15.bindTooltip(
+                `<div>
+                     Yakutsk: -0.38 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_82f1803f3d5291e3d359e3ece11b8053.addTo(map_0e9c83253fb18466cc452d98a9b641c3);
+        
+    
+            var feature_group_a7f30f85583c65f7d7686f964896191e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_2fd907ccdc59a8b54b489a399ac0381b = L.circleMarker(
+                [30.0444, 31.2357],
+                {"bubblingMouseEvents": true, "color": "#a1dab4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#a1dab4", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_523ad38848bd7955798114cea56f4d61 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_604613db559bb8519f0b8e242479a3ca = $(`<div id="html_604613db559bb8519f0b8e242479a3ca" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Cairo, Egypt</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 22.9 °C<br>         <b>10-Yr Baseline:</b> 22.9 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.04 °C</span><br>         <b>Annual Rain:</b> 7.2 mm<br>         <b>Rainy Days:</b> 6.3% (23/365)     </div>     </div>`)[0];
+                popup_523ad38848bd7955798114cea56f4d61.setContent(html_604613db559bb8519f0b8e242479a3ca);
+            
+        
+
+        circle_marker_2fd907ccdc59a8b54b489a399ac0381b.bindPopup(popup_523ad38848bd7955798114cea56f4d61)
+        ;
+
+        
+    
+    
+            circle_marker_2fd907ccdc59a8b54b489a399ac0381b.bindTooltip(
+                `<div>
+                     Cairo: 6.3% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9aa346c4e947a7baee9f3efc6ec38468 = L.circleMarker(
+                [33.5731, -7.5898],
+                {"bubblingMouseEvents": true, "color": "#41b6c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#41b6c4", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_328fa180e7ac152e8d84e4dcdc33886b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5440c078d3d11646fbb94ae97506bf30 = $(`<div id="html_5440c078d3d11646fbb94ae97506bf30" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Casablanca, Morocco</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 19.5 °C<br>         <b>10-Yr Baseline:</b> 19.2 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.33 °C</span><br>         <b>Annual Rain:</b> 385.7 mm<br>         <b>Rainy Days:</b> 34.0% (124/365)     </div>     </div>`)[0];
+                popup_328fa180e7ac152e8d84e4dcdc33886b.setContent(html_5440c078d3d11646fbb94ae97506bf30);
+            
+        
+
+        circle_marker_9aa346c4e947a7baee9f3efc6ec38468.bindPopup(popup_328fa180e7ac152e8d84e4dcdc33886b)
+        ;
+
+        
+    
+    
+            circle_marker_9aa346c4e947a7baee9f3efc6ec38468.bindTooltip(
+                `<div>
+                     Casablanca: 34.0% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_66551ae1bc2f0f97508f68ca03acb6fc = L.circleMarker(
+                [21.3069, -157.8583],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_ed84669a1e193df13033d3c8bff34eec = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_0201d4fc2d316350b67211f09e13cbd1 = $(`<div id="html_0201d4fc2d316350b67211f09e13cbd1" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Honolulu, United States</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 25.1 °C<br>         <b>10-Yr Baseline:</b> 24.7 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.33 °C</span><br>         <b>Annual Rain:</b> 381.3 mm<br>         <b>Rainy Days:</b> 79.7% (291/365)     </div>     </div>`)[0];
+                popup_ed84669a1e193df13033d3c8bff34eec.setContent(html_0201d4fc2d316350b67211f09e13cbd1);
+            
+        
+
+        circle_marker_66551ae1bc2f0f97508f68ca03acb6fc.bindPopup(popup_ed84669a1e193df13033d3c8bff34eec)
+        ;
+
+        
+    
+    
+            circle_marker_66551ae1bc2f0f97508f68ca03acb6fc.bindTooltip(
+                `<div>
+                     Honolulu: 79.7% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_817cba601270cec52f2396bbab212eb0 = L.circleMarker(
+                [-16.4897, -68.1193],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 12, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_8a347f383ac5126424f75da899657475 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d2095b057bca82b8693dc967847e2870 = $(`<div id="html_d2095b057bca82b8693dc967847e2870" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>La Paz, Bolivia</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 9.1 °C<br>         <b>10-Yr Baseline:</b> 9.9 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.76 °C</span><br>         <b>Annual Rain:</b> 1095.2 mm<br>         <b>Rainy Days:</b> 62.5% (228/365)     </div>     </div>`)[0];
+                popup_8a347f383ac5126424f75da899657475.setContent(html_d2095b057bca82b8693dc967847e2870);
+            
+        
+
+        circle_marker_817cba601270cec52f2396bbab212eb0.bindPopup(popup_8a347f383ac5126424f75da899657475)
+        ;
+
+        
+    
+    
+            circle_marker_817cba601270cec52f2396bbab212eb0.bindTooltip(
+                `<div>
+                     La Paz: 62.5% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_50841f5900f1425903d3604911257552 = L.circleMarker(
+                [31.5204, 74.3587],
+                {"bubblingMouseEvents": true, "color": "#41b6c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#41b6c4", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_bb3bae46aac1cba9881c080546f2fa45 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_f13e4ff425e540b917032e8cd36621c3 = $(`<div id="html_f13e4ff425e540b917032e8cd36621c3" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Lahore, Pakistan</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 23.8 °C<br>         <b>10-Yr Baseline:</b> 23.9 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.12 °C</span><br>         <b>Annual Rain:</b> 822.7 mm<br>         <b>Rainy Days:</b> 36.7% (134/365)     </div>     </div>`)[0];
+                popup_bb3bae46aac1cba9881c080546f2fa45.setContent(html_f13e4ff425e540b917032e8cd36621c3);
+            
+        
+
+        circle_marker_50841f5900f1425903d3604911257552.bindPopup(popup_bb3bae46aac1cba9881c080546f2fa45)
+        ;
+
+        
+    
+    
+            circle_marker_50841f5900f1425903d3604911257552.bindTooltip(
+                `<div>
+                     Lahore: 36.7% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01fad2f637538f56217d4a14c7336261 = L.circleMarker(
+                [51.5074, -0.1278],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_b44aaae0b3617cfc7ffa1bfc8a4f9f1b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2e052d4346a0b1a15a18d1903ba8e81a = $(`<div id="html_2e052d4346a0b1a15a18d1903ba8e81a" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>London, United Kingdom</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 11.8 °C<br>         <b>10-Yr Baseline:</b> 11.4 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.37 °C</span><br>         <b>Annual Rain:</b> 573.7 mm<br>         <b>Rainy Days:</b> 52.1% (190/365)     </div>     </div>`)[0];
+                popup_b44aaae0b3617cfc7ffa1bfc8a4f9f1b.setContent(html_2e052d4346a0b1a15a18d1903ba8e81a);
+            
+        
+
+        circle_marker_01fad2f637538f56217d4a14c7336261.bindPopup(popup_b44aaae0b3617cfc7ffa1bfc8a4f9f1b)
+        ;
+
+        
+    
+    
+            circle_marker_01fad2f637538f56217d4a14c7336261.bindTooltip(
+                `<div>
+                     London: 52.1% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9b4abb0bf036c36b1f6775c85d75b66 = L.circleMarker(
+                [-3.119, -60.0217],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_a50368936f9c9ff4bbfb593e90ded728 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_a75a255c88cd7862f0e9e274c886ded1 = $(`<div id="html_a75a255c88cd7862f0e9e274c886ded1" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Manaus, Brazil</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 27.4 °C<br>         <b>10-Yr Baseline:</b> 27.3 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.05 °C</span><br>         <b>Annual Rain:</b> 2317.9 mm<br>         <b>Rainy Days:</b> 91.8% (335/365)     </div>     </div>`)[0];
+                popup_a50368936f9c9ff4bbfb593e90ded728.setContent(html_a75a255c88cd7862f0e9e274c886ded1);
+            
+        
+
+        circle_marker_f9b4abb0bf036c36b1f6775c85d75b66.bindPopup(popup_a50368936f9c9ff4bbfb593e90ded728)
+        ;
+
+        
+    
+    
+            circle_marker_f9b4abb0bf036c36b1f6775c85d75b66.bindTooltip(
+                `<div>
+                     Manaus: 91.8% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9836524dffec19b80802c24684e73683 = L.circleMarker(
+                [-1.2921, 36.8219],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_b023b0e1f0e157d8e76fa26f2108d644 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6008480634477aee4c8769863c263c85 = $(`<div id="html_6008480634477aee4c8769863c263c85" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Nairobi, Kenya</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 19.7 °C<br>         <b>10-Yr Baseline:</b> 19.4 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.33 °C</span><br>         <b>Annual Rain:</b> 634.8 mm<br>         <b>Rainy Days:</b> 74.2% (271/365)     </div>     </div>`)[0];
+                popup_b023b0e1f0e157d8e76fa26f2108d644.setContent(html_6008480634477aee4c8769863c263c85);
+            
+        
+
+        circle_marker_9836524dffec19b80802c24684e73683.bindPopup(popup_b023b0e1f0e157d8e76fa26f2108d644)
+        ;
+
+        
+    
+    
+            circle_marker_9836524dffec19b80802c24684e73683.bindTooltip(
+                `<div>
+                     Nairobi: 74.2% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2b901dba2fe2dc11904badc201e07ce = L.circleMarker(
+                [40.7128, -74.006],
+                {"bubblingMouseEvents": true, "color": "#41b6c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#41b6c4", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_c257b5a1e0c2b6de3de3ac549b74ab6e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_828e3ce21a2d64048ee46012f578665e = $(`<div id="html_828e3ce21a2d64048ee46012f578665e" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>New York, United States</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 12.1 °C<br>         <b>10-Yr Baseline:</b> 12.5 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.39 °C</span><br>         <b>Annual Rain:</b> 990.0 mm<br>         <b>Rainy Days:</b> 46.8% (171/365)     </div>     </div>`)[0];
+                popup_c257b5a1e0c2b6de3de3ac549b74ab6e.setContent(html_828e3ce21a2d64048ee46012f578665e);
+            
+        
+
+        circle_marker_c2b901dba2fe2dc11904badc201e07ce.bindPopup(popup_c257b5a1e0c2b6de3de3ac549b74ab6e)
+        ;
+
+        
+    
+    
+            circle_marker_c2b901dba2fe2dc11904badc201e07ce.bindTooltip(
+                `<div>
+                     New York: 46.8% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d77ab6d630657b84aee67a496ad5f11d = L.circleMarker(
+                [64.1814, -51.6941],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_8d129591b62b852b6dd94fa6e72872ed = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_80115c4c8077bddcc2e0cc70f0ff1a57 = $(`<div id="html_80115c4c8077bddcc2e0cc70f0ff1a57" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Nuuk, Greenland</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> -1.6 °C<br>         <b>10-Yr Baseline:</b> -2.7 °C<br>         <b>Anomaly:</b> <span style='color: red'>+1.16 °C</span><br>         <b>Annual Rain:</b> 845.4 mm<br>         <b>Rainy Days:</b> 51.8% (189/365)     </div>     </div>`)[0];
+                popup_8d129591b62b852b6dd94fa6e72872ed.setContent(html_80115c4c8077bddcc2e0cc70f0ff1a57);
+            
+        
+
+        circle_marker_d77ab6d630657b84aee67a496ad5f11d.bindPopup(popup_8d129591b62b852b6dd94fa6e72872ed)
+        ;
+
+        
+    
+    
+            circle_marker_d77ab6d630657b84aee67a496ad5f11d.bindTooltip(
+                `<div>
+                     Nuuk: 51.8% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f854ca7716c62edb5ce3d8ee4b482ab = L.circleMarker(
+                [64.1466, -21.9426],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_f1704cbc07a1bbad2aae9dad8dd755e5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1fa39d40e5e0a55ded8702fe8192ac55 = $(`<div id="html_1fa39d40e5e0a55ded8702fe8192ac55" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Reykjavik, Iceland</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 5.7 °C<br>         <b>10-Yr Baseline:</b> 4.8 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.91 °C</span><br>         <b>Annual Rain:</b> 1584.9 mm<br>         <b>Rainy Days:</b> 78.4% (286/365)     </div>     </div>`)[0];
+                popup_f1704cbc07a1bbad2aae9dad8dd755e5.setContent(html_1fa39d40e5e0a55ded8702fe8192ac55);
+            
+        
+
+        circle_marker_5f854ca7716c62edb5ce3d8ee4b482ab.bindPopup(popup_f1704cbc07a1bbad2aae9dad8dd755e5)
+        ;
+
+        
+    
+    
+            circle_marker_5f854ca7716c62edb5ce3d8ee4b482ab.bindTooltip(
+                `<div>
+                     Reykjavik: 78.4% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7f9e88bac4b12d1f30269d8f7c1d0da9 = L.circleMarker(
+                [1.3521, 103.8198],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_c970fca0bb231a32c5ae39534c8b2d98 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_c2066ee9db75cef43b6d569ae164b865 = $(`<div id="html_c2066ee9db75cef43b6d569ae164b865" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Singapore, Singapore</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 26.8 °C<br>         <b>10-Yr Baseline:</b> 26.7 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.06 °C</span><br>         <b>Annual Rain:</b> 2805.9 mm<br>         <b>Rainy Days:</b> 96.7% (353/365)     </div>     </div>`)[0];
+                popup_c970fca0bb231a32c5ae39534c8b2d98.setContent(html_c2066ee9db75cef43b6d569ae164b865);
+            
+        
+
+        circle_marker_7f9e88bac4b12d1f30269d8f7c1d0da9.bindPopup(popup_c970fca0bb231a32c5ae39534c8b2d98)
+        ;
+
+        
+    
+    
+            circle_marker_7f9e88bac4b12d1f30269d8f7c1d0da9.bindTooltip(
+                `<div>
+                     Singapore: 96.7% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88b47d6502aca4ba62e888bc77496155 = L.circleMarker(
+                [-18.1416, 178.4419],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 18, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_2db1e57511ffce206adbcd0aa575ea1c = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_85189fc30e8dd0d664cbd471755b5f9e = $(`<div id="html_85189fc30e8dd0d664cbd471755b5f9e" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Suva, Fiji</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 24.3 °C<br>         <b>10-Yr Baseline:</b> 24.5 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.20 °C</span><br>         <b>Annual Rain:</b> 2591.3 mm<br>         <b>Rainy Days:</b> 92.6% (338/365)     </div>     </div>`)[0];
+                popup_2db1e57511ffce206adbcd0aa575ea1c.setContent(html_85189fc30e8dd0d664cbd471755b5f9e);
+            
+        
+
+        circle_marker_88b47d6502aca4ba62e888bc77496155.bindPopup(popup_2db1e57511ffce206adbcd0aa575ea1c)
+        ;
+
+        
+    
+    
+            circle_marker_88b47d6502aca4ba62e888bc77496155.bindTooltip(
+                `<div>
+                     Suva: 92.6% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0b63ff74d25f2405b2fadd3a402ad741 = L.circleMarker(
+                [-33.8688, 151.2093],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_deb79b9bdba0c8d9c25f7c4b6cb8adc1 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7cc181c817ee710d60edfa6a6a14c1e7 = $(`<div id="html_7cc181c817ee710d60edfa6a6a14c1e7" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Sydney, Australia</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 18.1 °C<br>         <b>10-Yr Baseline:</b> 17.8 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.32 °C</span><br>         <b>Annual Rain:</b> 876.9 mm<br>         <b>Rainy Days:</b> 59.7% (218/365)     </div>     </div>`)[0];
+                popup_deb79b9bdba0c8d9c25f7c4b6cb8adc1.setContent(html_7cc181c817ee710d60edfa6a6a14c1e7);
+            
+        
+
+        circle_marker_0b63ff74d25f2405b2fadd3a402ad741.bindPopup(popup_deb79b9bdba0c8d9c25f7c4b6cb8adc1)
+        ;
+
+        
+    
+    
+            circle_marker_0b63ff74d25f2405b2fadd3a402ad741.bindTooltip(
+                `<div>
+                     Sydney: 59.7% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_034de33bae4ab1d600283736a14d570d = L.circleMarker(
+                [35.6762, 139.6503],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_9a06db1632e431e48beceea422b4382a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_25b820c8b138d9a92bb835c037140390 = $(`<div id="html_25b820c8b138d9a92bb835c037140390" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Tokyo, Japan</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 16.0 °C<br>         <b>10-Yr Baseline:</b> 15.6 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.49 °C</span><br>         <b>Annual Rain:</b> 1086.3 mm<br>         <b>Rainy Days:</b> 54.8% (200/365)     </div>     </div>`)[0];
+                popup_9a06db1632e431e48beceea422b4382a.setContent(html_25b820c8b138d9a92bb835c037140390);
+            
+        
+
+        circle_marker_034de33bae4ab1d600283736a14d570d.bindPopup(popup_9a06db1632e431e48beceea422b4382a)
+        ;
+
+        
+    
+    
+            circle_marker_034de33bae4ab1d600283736a14d570d.bindTooltip(
+                `<div>
+                     Tokyo: 54.8% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc3cee9072c2d494c5572be1d359320f = L.circleMarker(
+                [69.6492, 18.9553],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_9fc8d27b4eb070ec338bfdcad2cb792d = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e742270f900c71f0dadc7081f910f9cc = $(`<div id="html_e742270f900c71f0dadc7081f910f9cc" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Tromsø, Norway</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 3.7 °C<br>         <b>10-Yr Baseline:</b> 3.0 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.72 °C</span><br>         <b>Annual Rain:</b> 1582.3 mm<br>         <b>Rainy Days:</b> 78.4% (286/365)     </div>     </div>`)[0];
+                popup_9fc8d27b4eb070ec338bfdcad2cb792d.setContent(html_e742270f900c71f0dadc7081f910f9cc);
+            
+        
+
+        circle_marker_dc3cee9072c2d494c5572be1d359320f.bindPopup(popup_9fc8d27b4eb070ec338bfdcad2cb792d)
+        ;
+
+        
+    
+    
+            circle_marker_dc3cee9072c2d494c5572be1d359320f.bindTooltip(
+                `<div>
+                     Tromsø: 78.4% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_458b2b7dfbb343f05089e5d8db54d72d = L.circleMarker(
+                [47.8864, 106.9057],
+                {"bubblingMouseEvents": true, "color": "#41b6c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#41b6c4", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_ab51b97f27a692c4c4c41089c6a8822b = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_b5bd885e6bcd3e8005b169829306c71d = $(`<div id="html_b5bd885e6bcd3e8005b169829306c71d" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Ulaanbaatar, Mongolia</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 1.1 °C<br>         <b>10-Yr Baseline:</b> 0.9 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.22 °C</span><br>         <b>Annual Rain:</b> 249.0 mm<br>         <b>Rainy Days:</b> 38.1% (139/365)     </div>     </div>`)[0];
+                popup_ab51b97f27a692c4c4c41089c6a8822b.setContent(html_b5bd885e6bcd3e8005b169829306c71d);
+            
+        
+
+        circle_marker_458b2b7dfbb343f05089e5d8db54d72d.bindPopup(popup_ab51b97f27a692c4c4c41089c6a8822b)
+        ;
+
+        
+    
+    
+            circle_marker_458b2b7dfbb343f05089e5d8db54d72d.bindTooltip(
+                `<div>
+                     Ulaanbaatar: 38.1% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_298034e2a97222ff936d956a057c27ab = L.circleMarker(
+                [-54.8019, -68.303],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_94448a727740df63a389446caad5136a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_3a06eabaced5d54f1737586355c02163 = $(`<div id="html_3a06eabaced5d54f1737586355c02163" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Ushuaia, Argentina</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 4.4 °C<br>         <b>10-Yr Baseline:</b> 4.2 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.27 °C</span><br>         <b>Annual Rain:</b> 941.2 mm<br>         <b>Rainy Days:</b> 83.8% (306/365)     </div>     </div>`)[0];
+                popup_94448a727740df63a389446caad5136a.setContent(html_3a06eabaced5d54f1737586355c02163);
+            
+        
+
+        circle_marker_298034e2a97222ff936d956a057c27ab.bindPopup(popup_94448a727740df63a389446caad5136a)
+        ;
+
+        
+    
+    
+            circle_marker_298034e2a97222ff936d956a057c27ab.bindTooltip(
+                `<div>
+                     Ushuaia: 83.8% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad39495f946a94220d8a99b40c74c66e = L.circleMarker(
+                [49.2827, -123.1207],
+                {"bubblingMouseEvents": true, "color": "#08519c", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#08519c", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 11, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_2707983eb95050158e8b42d41d4d3f2a = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_eb6d3be1c951f474d4cca372702f8703 = $(`<div id="html_eb6d3be1c951f474d4cca372702f8703" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Vancouver, Canada</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> 11.2 °C<br>         <b>10-Yr Baseline:</b> 10.8 °C<br>         <b>Anomaly:</b> <span style='color: red'>+0.37 °C</span><br>         <b>Annual Rain:</b> 2101.3 mm<br>         <b>Rainy Days:</b> 58.1% (212/365)     </div>     </div>`)[0];
+                popup_2707983eb95050158e8b42d41d4d3f2a.setContent(html_eb6d3be1c951f474d4cca372702f8703);
+            
+        
+
+        circle_marker_ad39495f946a94220d8a99b40c74c66e.bindPopup(popup_2707983eb95050158e8b42d41d4d3f2a)
+        ;
+
+        
+    
+    
+            circle_marker_ad39495f946a94220d8a99b40c74c66e.bindTooltip(
+                `<div>
+                     Vancouver: 58.1% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bfc5d53a829139ab181e044427c2533e = L.circleMarker(
+                [62.0355, 129.6755],
+                {"bubblingMouseEvents": true, "color": "#41b6c4", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#41b6c4", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_a7f30f85583c65f7d7686f964896191e);
+        
+    
+        var popup_7b389ba4c3a59a85e00b26c9c4be8fc5 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_24193a2c54887dcf1a8349fa3f66a6dd = $(`<div id="html_24193a2c54887dcf1a8349fa3f66a6dd" style="width: 100.0%; height: 100.0%;">     <div style='font-family: Arial; width: 200px;'>         <h4><b>Yakutsk, Russia</b></h4>         <hr style='margin: 5px 0;'>         <b>2025 Mean Temp:</b> -6.8 °C<br>         <b>10-Yr Baseline:</b> -6.4 °C<br>         <b>Anomaly:</b> <span style='color: blue'>-0.38 °C</span><br>         <b>Annual Rain:</b> 242.8 mm<br>         <b>Rainy Days:</b> 34.5% (126/365)     </div>     </div>`)[0];
+                popup_7b389ba4c3a59a85e00b26c9c4be8fc5.setContent(html_24193a2c54887dcf1a8349fa3f66a6dd);
+            
+        
+
+        circle_marker_bfc5d53a829139ab181e044427c2533e.bindPopup(popup_7b389ba4c3a59a85e00b26c9c4be8fc5)
+        ;
+
+        
+    
+    
+            circle_marker_bfc5d53a829139ab181e044427c2533e.bindTooltip(
+                `<div>
+                     Yakutsk: 34.5% Rainy Days
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_21d715b4ffb448afd93f064acdfb3c5c_layers = {
+                base_layers : {
+                    "https://server.arcgisonline.com/arcgis/rest/services/canvas/world_light_gray_base/mapserver/tile/{z}/{y}/{x}" : tile_layer_849804df8a78db7a1fa3601c9ef7f001,
+                },
+                overlays :  {
+                    "2025 Temperature Anomaly" : feature_group_82f1803f3d5291e3d359e3ece11b8053,
+                    "Rainy-Day Share (%)" : feature_group_a7f30f85583c65f7d7686f964896191e,
+                },
+            };
+            let layer_control_21d715b4ffb448afd93f064acdfb3c5c = L.control.layers(
+                layer_control_21d715b4ffb448afd93f064acdfb3c5c_layers.base_layers,
+                layer_control_21d715b4ffb448afd93f064acdfb3c5c_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_0e9c83253fb18466cc452d98a9b641c3);
+
+        
+</script>
+</html>
